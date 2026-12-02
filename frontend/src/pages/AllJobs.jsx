@@ -2,17 +2,20 @@ import { useState } from "react";
 import JobCards from "../components/JobCards";
 import useFetch from "../hook/useFetch";
 import { MdCancel } from "react-icons/md";
+import { useSearchParams } from "react-router-dom";
 
 
 const AllJobs = () => {
 
     const { allData: jobs, loading, error } = useFetch(
-        "http://localhost:4000/jobs"
+        "http://localhost:7000/api/v1/employer/jobs/public"
     );
 
     const [search, setSearch] = useState("");
     const [location, setLocation] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [searchParams] = useSearchParams();
+    const filter = searchParams.get("filter");
 
     // Number of jobs to display on each page
     const jobsPerPage = 6;
@@ -21,12 +24,30 @@ const AllJobs = () => {
     const filteredJobs = jobs.filter((job) => {
 
         const searchMatch =
-            job.companyName.toLowerCase().includes(search.toLowerCase()) ||
-            job.jobTitle.toLowerCase().includes(search.toLowerCase());
+            (job.company || job.companyName || "").toLowerCase().includes(search.toLowerCase()) ||
+            (job.jobtitle || job.jobTitle || "").toLowerCase().includes(search.toLowerCase());
 
         const locationMatch =
-            job.location.toLowerCase().includes(location.toLowerCase());
-        return searchMatch && locationMatch;
+            (job.location || "").toLowerCase().includes(location.toLowerCase());
+
+        const searchableText = [
+            job.jobtitle,
+            job.jobTitle,
+            job.company,
+            job.companyName,
+            job.description,
+            job.jobDescription,
+            job.location,
+            job.employmentType,
+            job.discretion
+        ].filter(Boolean).join(" ").toLowerCase();
+
+        const filterMatch =
+            !filter ||
+            (filter === "remote" && searchableText.includes("remote")) ||
+            (filter === "startup" && searchableText.includes("startup"));
+
+        return searchMatch && locationMatch && filterMatch;
     });
 
     // Calculate indexes for pagination

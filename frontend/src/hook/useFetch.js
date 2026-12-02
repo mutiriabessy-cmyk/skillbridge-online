@@ -16,7 +16,15 @@ const useFetch = (url) => {
                     return response.json(); //parsing 
                 })
                 .then((data) => {
-                    setAllData(data);
+                    if (Array.isArray(data)) {
+                        setAllData(data);
+                    } else if (Array.isArray(data.jobs)) {
+                        setAllData(data.jobs);
+                    } else if (data.job) {
+                        setAllData(data.job);
+                    } else {
+                        setAllData(data);
+                    }
                     setLoading(false);
                     setError(null);
                 })

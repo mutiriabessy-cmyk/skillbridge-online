@@ -8,7 +8,7 @@ import { IoBriefcaseOutline } from "react-icons/io5";
 const JobDetails = () => {
 
     const { id } = useParams();
-    const { allData: job, error, loading } = useFetch(`http://localhost:4000/jobs/${id}`);
+    const { allData: job, error, loading } = useFetch(`http://localhost:7000/api/v1/employer/jobs/public/${id}`);
 
 
     return (
@@ -28,10 +28,10 @@ const JobDetails = () => {
                         <div className="col-md-7">
                             <div className="card border-0 shadow-sm p-3">
                                 <h4>
-                                    {job.jobTitle}
+                                    {job.jobtitle || job.jobTitle}
                                 </h4>
                                 <h6 className="text-primary">
-                                    {job.companyName}
+                                    {job.company || job.companyName}
                                 </h6>
                                 <span className="border-bottom my-2" />
                                 <div className="d-flex justify-content-between">
@@ -41,12 +41,12 @@ const JobDetails = () => {
                                     </span>
                                     <span>
                                         <h6>Employment Type</h6>
-                                        <IoBriefcaseOutline /> {job.discretion}
+                                        <IoBriefcaseOutline /> {job.employmentType || job.discretion}
                                     </span>
                                 </div>
                                 <h6 className="my-3"> Job Description</h6>
                                 <p>
-                                    {job.jobDescription}
+                                    {job.description || job.jobDescription}
                                 </p>
                             </div>
                         </div>

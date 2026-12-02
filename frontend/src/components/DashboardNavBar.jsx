@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { FaArrowRightToBracket } from "react-icons/fa6";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
@@ -18,29 +17,6 @@ const DashboardNavBar = () => {
     const dispatch = useDispatch();
     const redirect = useNavigate();
 
-    useEffect(()=>{
-        const getDetails = async()=>{
-            try 
-            {
-                const response = await axios.get(`${backendLink}/api/v1/auth/user-details`, {
-                    withCredentials: true
-                });
-
-                //console.log(response.data.user);
-                dispatch(authActions.login(response?.data?.user)); 
-            } 
-            catch (error) {
-               toast.error(error.response?.data?.message); 
-            }
-        }
-        
-
-        //fetch user details only if state is empty
-        if(!user){
-            getDetails();   
-        }
-    }, [backendLink, dispatch, user]);
-
     //logout the user
     const logoutUser = async()=>{
         try {
@@ -49,10 +25,12 @@ const DashboardNavBar = () => {
             });
 
             dispatch(authActions.logout()); //clear the states
-            redirect("/");
+            redirect("/login", { replace: true });
             toast.success(response.data.message);
         } catch (error) {
-            toast.error(error.response.data.message)
+            dispatch(authActions.logout());
+            redirect("/login", { replace: true });
+            toast.error(error.response?.data?.message || "Unable to logout")
         }
     }
 

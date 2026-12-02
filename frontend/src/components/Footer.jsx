@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom";
+
 const Footer = () => {
     return (
         <footer className="bg-dark text-light mt-5">
@@ -22,7 +24,9 @@ const Footer = () => {
                         <div className="d-flex gap-3 mt-4">
 
                             <a
-                                href="#"
+                                href="https://www.linkedin.com"
+                                target="_blank"
+                                rel="noreferrer"
                                 className="text-light fs-5"
                                 aria-label="LinkedIn"
                             >
@@ -30,7 +34,9 @@ const Footer = () => {
                             </a>
 
                             <a
-                                href="#"
+                                href="https://twitter.com"
+                                target="_blank"
+                                rel="noreferrer"
                                 className="text-light fs-5"
                                 aria-label="Twitter"
                             >
@@ -38,7 +44,9 @@ const Footer = () => {
                             </a>
 
                             <a
-                                href="#"
+                                href="https://www.facebook.com"
+                                target="_blank"
+                                rel="noreferrer"
                                 className="text-light fs-5"
                                 aria-label="Facebook"
                             >
@@ -46,7 +54,9 @@ const Footer = () => {
                             </a>
 
                             <a
-                                href="#"
+                                href="https://www.instagram.com"
+                                target="_blank"
+                                rel="noreferrer"
                                 className="text-light fs-5"
                                 aria-label="Instagram"
                             >
@@ -64,31 +74,31 @@ const Footer = () => {
                         <ul className="list-unstyled">
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/all-jobs" className="text-secondary text-decoration-none">
                                     <i className="bi bi-search me-2"></i>
                                     Browse Jobs
-                                </a>
+                                </Link>
                             </li>
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/all-jobs?filter=startup" className="text-secondary text-decoration-none">
                                     <i className="bi bi-rocket-takeoff me-2"></i>
                                     Startup Jobs
-                                </a>
+                                </Link>
                             </li>
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/all-jobs?filter=remote" className="text-secondary text-decoration-none">
                                     <i className="bi bi-globe2 me-2"></i>
                                     Remote Jobs
-                                </a>
+                                </Link>
                             </li>
 
                             <li>
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/employer/post-job" className="text-secondary text-decoration-none">
                                     <i className="bi bi-plus-circle me-2"></i>
                                     Post a Job
-                                </a>
+                                </Link>
                             </li>
 
                         </ul>
@@ -102,31 +112,31 @@ const Footer = () => {
                         <ul className="list-unstyled">
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/faq" className="text-secondary text-decoration-none">
                                     <i className="bi bi-question-circle me-2"></i>
                                     FAQ
-                                </a>
+                                </Link>
                             </li>
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/contact-us" className="text-secondary text-decoration-none">
                                     <i className="bi bi-headset me-2"></i>
                                     Support
-                                </a>
+                                </Link>
                             </li>
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/privacy" className="text-secondary text-decoration-none">
                                     <i className="bi bi-shield-check me-2"></i>
                                     Privacy Policy
-                                </a>
+                                </Link>
                             </li>
 
                             <li>
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/terms" className="text-secondary text-decoration-none">
                                     <i className="bi bi-file-earmark-text me-2"></i>
                                     Terms & Conditions
-                                </a>
+                                </Link>
                             </li>
 
                         </ul>
@@ -140,24 +150,24 @@ const Footer = () => {
                         <ul className="list-unstyled">
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/about-us" className="text-secondary text-decoration-none">
                                     <i className="bi bi-info-circle me-2"></i>
                                     About Us
-                                </a>
+                                </Link>
                             </li>
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/contact-us" className="text-secondary text-decoration-none">
                                     <i className="bi bi-envelope me-2"></i>
                                     Contact Us
-                                </a>
+                                </Link>
                             </li>
 
                             <li>
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/careers" className="text-secondary text-decoration-none">
                                     <i className="bi bi-briefcase me-2"></i>
                                     Careers
-                                </a>
+                                </Link>
                             </li>
 
                         </ul>
@@ -171,24 +181,24 @@ const Footer = () => {
                         <ul className="list-unstyled">
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/employer/post-job" className="text-secondary text-decoration-none">
                                     <i className="bi bi-megaphone me-2"></i>
                                     Post a Job
-                                </a>
+                                </Link>
                             </li>
 
                             <li className="mb-2">
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/all-jobs" className="text-secondary text-decoration-none">
                                     <i className="bi bi-people me-2"></i>
                                     Find Talent
-                                </a>
+                                </Link>
                             </li>
 
                             <li>
-                                <a href="#" className="text-secondary text-decoration-none">
+                                <Link to="/employer" className="text-secondary text-decoration-none">
                                     <i className="bi bi-speedometer2 me-2"></i>
                                     Employer Dashboard
-                                </a>
+                                </Link>
                             </li>
 
                         </ul>
@@ -210,26 +220,26 @@ const Footer = () => {
 
                     <div className="d-flex gap-3">
 
-                        <a
-                            href="#"
+                        <Link
+                            to="/privacy"
                             className="text-secondary text-decoration-none small"
                         >
                             Privacy
-                        </a>
+                        </Link>
 
-                        <a
-                            href="#"
+                        <Link
+                            to="/terms"
                             className="text-secondary text-decoration-none small"
                         >
                             Terms
-                        </a>
+                        </Link>
 
-                        <a
-                            href="#"
+                        <Link
+                            to="/cookies"
                             className="text-secondary text-decoration-none small"
                         >
                             Cookies
-                        </a>
+                        </Link>
 
                     </div>
 

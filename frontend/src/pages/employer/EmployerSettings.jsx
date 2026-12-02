@@ -5,13 +5,11 @@ import { FaUserCircle, FaCamera } from "react-icons/fa";
 const EmployerSettings = () => {
 
     const [preview, setPreview] = useState("");
-    const [avatar, setAvatar] = useState("");
 
     //handle preview of images
     const handleAvatar = (e) => {
         const file = e.target.files[0]; //select the first image the user picks
         if (!file) return; //not selecting any image
-        setAvatar(file);
         setPreview(URL.createObjectURL(file));
     }
 

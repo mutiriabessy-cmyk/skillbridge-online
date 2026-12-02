@@ -22,13 +22,25 @@ const Login = () => {
         {
             const userData = { email, password };
 
+            setLoading(true);
             const response = await axios.post(`${backendLink}/api/v1/auth/login`, userData, {
                 withCredentials: true
             });
-            //console.log(response.data.user);
+            const role = response.data.user;
+            let roleUser = { role };
 
-            //redirect to the correct dashboard
-            switch(response.data.user)
+            try {
+                const detailsResponse = await axios.get(`${backendLink}/api/v1/auth/user-details`, {
+                    withCredentials: true
+                });
+                roleUser = detailsResponse.data.user;
+            } catch {
+                // The role is still enough to authorize and redirect correctly.
+            }
+
+            dispatch(authActions.login(roleUser));
+
+            switch(role)
             {
                 case "admin":
                     redirect("/admin");
@@ -43,13 +55,14 @@ const Login = () => {
                     redirect("/login");
                     break;
             }
-
-            dispatch(authActions.login()); //tell the systme that the user has logged in
             toast.success(response.data.message);
         }
         catch(error)
         {
-            toast.error(error.response.data.message)
+            toast.error(error.response?.data?.message || "Unable to login")
+        }
+        finally {
+            setLoading(false);
         }
 
     }
@@ -126,22 +139,13 @@ const Login = () => {
                                         </Link>
                                     </div>
 
-                                    {!loading &&
-                                        
-                                        <button
+                                    <button
                                         type="submit"
                                         className="btn btn-primary w-100"
+                                        disabled={loading}
                                     >
-                                        Login
-                                    </button>}
-                                    {/* {   
-                                        
-                                        <button onClick={()=>setLoading(true)}
-                                        type="submit"
-                                        className="btn btn-warning w-100"
-                                    >
-                                        Loging In . . .
-                                    </button>} */}
+                                        {loading ? "Logging in..." : "Login"}
+                                    </button>
 
                                     <div className="text-center mt-4">
                                         <span className="text-muted">

@@ -21,7 +21,7 @@ const SeekerHelp = () => {
             <div className="border rounded-3 p-3">
                 <h5>Need More Help?</h5>
                 <p className="text-muted">Contact us if you experience any issues.</p>
-                <a href="/contact" className="btn text-white" style={{ backgroundColor: "#3368A0" }}>
+                <a href="/contact-us" className="btn text-white" style={{ backgroundColor: "#3368A0" }}>
                     Contact Support
                 </a>
             </div>

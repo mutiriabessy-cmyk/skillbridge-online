@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom";
+
 const EmployerDashboard = () => {
     return (
         <div className="p-3">
@@ -43,20 +45,20 @@ const EmployerDashboard = () => {
                 </p>
 
                 <div className="d-flex flex-wrap gap-2">
-                    <a
-                        href="/employer/post-job"
+                    <Link
+                        to="/employer/post-job"
                         className="btn btn-sm text-white"
                         style={{ backgroundColor: "#3368A0" }}
                     >
                         Post a Job
-                    </a>
+                    </Link>
 
-                    <a
-                        href="/employer/applicants"
+                    <Link
+                        to="/employer/applicants"
                         className="btn btn-sm btn-outline-secondary"
                     >
                         View Applicants
-                    </a>
+                    </Link>
                 </div>
             </div>
         </div>
